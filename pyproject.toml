@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "markitdown-pdf-plugin"
+dynamic = ["version"]
+description = 'A markitdown plugin for enhanced PDF to Markdown conversion.'
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+keywords = ["markitdown", "pdf", "markdown", "plugin"]
+authors = [
+    { name = "test007-pnl" },
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: Implementation :: CPython",
+]
+dependencies = [
+    "markitdown>=0.1.0",
+    "pdfminer.six>=20221105",
+    "pdfplumber>=0.10.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[project.urls]
+Source = "https://github.com/test007-pnl/Gstuck"
+
+[tool.hatch.version]
+path = "src/markitdown_pdf_plugin/__about__.py"
+
+[project.entry-points."markitdown.plugin"]
+pdf_plugin = "markitdown_pdf_plugin"
+
+[tool.hatch.build.targets.sdist]
+only-include = ["src/markitdown_pdf_plugin"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/markitdown_pdf_plugin"]
